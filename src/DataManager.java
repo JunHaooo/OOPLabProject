@@ -1,4 +1,3 @@
-
 import java.io.*;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -11,10 +10,14 @@ public class DataManager {
     private static final String APPLICATION_DATA_FILE = "data/applications.ser";
 
     public static void saveUsers(Map<String, User> users) {
-        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(USER_DATA_FILE))) {
-            oos.writeObject(users);
+        try {
+            File file = new File(USER_DATA_FILE);
+            file.getParentFile().mkdirs();
+            try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(file))) {
+                oos.writeObject(users);
+            }
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Error saving user data: " + e.getMessage());
         }
     }
 
@@ -25,17 +28,21 @@ public class DataManager {
             try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(file))) {
                 return (Map<String, User>) ois.readObject();
             } catch (IOException | ClassNotFoundException e) {
-                e.printStackTrace();
+                System.err.println("Error loading user data: " + e.getMessage());
             }
         }
         return new HashMap<>();
     }
 
     public static void saveInternships(List<Internship> internships) {
-        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(INTERNSHIP_DATA_FILE))) {
-            oos.writeObject(internships);
+        try {
+            File file = new File(INTERNSHIP_DATA_FILE);
+            file.getParentFile().mkdirs();
+            try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(file))) {
+                oos.writeObject(internships);
+            }
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Error saving internship data: " + e.getMessage());
         }
     }
 
@@ -46,17 +53,21 @@ public class DataManager {
             try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(file))) {
                 return (List<Internship>) ois.readObject();
             } catch (IOException | ClassNotFoundException e) {
-                e.printStackTrace();
+                System.err.println("Error loading internship data: " + e.getMessage());
             }
         }
         return new ArrayList<>();
     }
 
     public static void saveApplications(List<Application> applications) {
-        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(APPLICATION_DATA_FILE))) {
-            oos.writeObject(applications);
+        try {
+            File file = new File(APPLICATION_DATA_FILE);
+            file.getParentFile().mkdirs();
+            try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(file))) {
+                oos.writeObject(applications);
+            }
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Error saving application data: " + e.getMessage());
         }
     }
 
@@ -67,7 +78,7 @@ public class DataManager {
             try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(file))) {
                 return (List<Application>) ois.readObject();
             } catch (IOException | ClassNotFoundException e) {
-                e.printStackTrace();
+                System.err.println("Error loading application data: " + e.getMessage());
             }
         }
         return new ArrayList<>();
@@ -85,7 +96,7 @@ public class DataManager {
                 users.put(values[0], new Student(values[0], values[1], "password", values[2], Integer.parseInt(values[3])));
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Error initializing student data from CSV: " + e.getMessage());
         }
 
         // Read company representative data
@@ -99,7 +110,7 @@ public class DataManager {
                 users.put(a[0], rep);
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Error initializing company representative data from CSV: " + e.getMessage());
         }
 
         // Add a default career center staff

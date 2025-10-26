@@ -7,8 +7,12 @@ public class ApplicationManager {
     public static void applyForInternship(Student student, Scanner scanner) {
         System.out.println("\n--- Apply for Internship ---");
 
-        // First, display available internships
-        InternshipManager.viewAvailableInternships(student);
+        // First, display available internships and check if any exist
+        boolean internshipsAvailable = InternshipManager.viewAvailableInternships(student);
+
+        if (!internshipsAvailable) {
+            return; // No internships, so don't ask for input
+        }
 
         System.out.print("Enter the title of the internship you want to apply for: ");
         String internshipTitle = scanner.nextLine();

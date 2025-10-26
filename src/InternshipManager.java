@@ -111,7 +111,7 @@ public class InternshipManager {
         }
     }
 
-    public static void viewAvailableInternships(Student student) {
+    public static boolean viewAvailableInternships(Student student) {
         System.out.println("\n--- Available Internship Opportunities ---");
         List<Internship> allInternships = App.getInternships();
         boolean found = false;
@@ -130,6 +130,7 @@ public class InternshipManager {
         if (!found) {
             System.out.println("There are no available internship opportunities at the moment.");
         }
+        return found;
     }
 
     public static void viewAllInternships(CareerCenterStaff staff) {
