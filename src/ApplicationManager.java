@@ -1,0 +1,308 @@
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class ApplicationManager {
+    public static void applyForInternship(Student student, Scanner scanner) {
+        System.out.println("\n--- Apply for Internship ---");
+
+        // First, display available internships
+        InternshipManager.viewAvailableInternships(student);
+
+        System.out.print("Enter the title of the internship you want to apply for: ");
+        String internshipTitle = scanner.nextLine();
+
+        List<Internship> allInternships = App.getInternships();
+        Internship selectedInternship = null;
+        for (Internship internship : allInternships) {
+            if (internship.getTitle().equalsIgnoreCase(internshipTitle) && internship.getStatus().equals("Approved") && internship.isVisible()) {
+                selectedInternship = internship;
+                break;
+            }
+        }
+
+        if (selectedInternship != null) {
+            // Check if student is eligible to apply
+            if ((student.getYearOfStudy() <= 2 && selectedInternship.getLevel().equals("Basic")) || student.getYearOfStudy() > 2) {
+                Application newApplication = new Application(student.getUserID(), selectedInternship.getInternshipID());
+                App.getApplications().add(newApplication);
+                selectedInternship.addApplicant(student.getUserID());
+                System.out.println("Application submitted successfully.");
+            } else {
+                System.out.println("You are not eligible to apply for this internship based on your year of study.");
+            }
+        } else {
+            System.out.println("Internship not found or not available.");
+        }
+    }
+
+    public static void viewMyApplications(Student student) {
+        System.out.println("\n--- My Applications ---");
+        List<Application> allApplications = App.getApplications();
+        boolean found = false;
+        for (Application application : allApplications) {
+            if (application.getStudentID().equals(student.getUserID())) {
+                // Find the internship to display its title
+                Internship internship = null;
+                for (Internship i : App.getInternships()) {
+                    if (i.getInternshipID().equals(application.getInternshipID())) {
+                        internship = i;
+                        break;
+                    }
+                }
+                if (internship != null) {
+                    System.out.println("Internship: " + internship.getTitle());
+                    System.out.println("Status: " + application.getStatus());
+                    System.out.println("--------------------------------");
+                    found = true;
+                }
+            }
+        }
+        if (!found) {
+            System.out.println("You have not submitted any applications.");
+        }
+    }
+
+    public static void viewApplicationsForMyInternships(CompanyRepresentative rep) {
+        System.out.println("\n--- Applications for My Internships ---");
+        List<Internship> myInternships = new ArrayList<>();
+        for (Internship internship : App.getInternships()) {
+            if (internship.getCompanyRepID().equals(rep.getUserID())) {
+                myInternships.add(internship);
+            }
+        }
+
+        if (myInternships.isEmpty()) {
+            System.out.println("You have no internships with applications.");
+            return;
+        }
+
+        for (Internship internship : myInternships) {
+            System.out.println("Internship: " + internship.getTitle());
+            System.out.println("Applicants:");
+            boolean foundApplicants = false;
+            for (String studentID : internship.getApplicants()) {
+                User student = App.getUsers().get(studentID);
+                if (student != null) {
+                    System.out.println("- " + student.getName() + " (" + student.getUserID() + ")");
+                    foundApplicants = true;
+                }
+            }
+            if (!foundApplicants) {
+                System.out.println("  No applications for this internship yet.");
+            }
+        }
+    }
+
+    public static void approveRejectApplication(CompanyRepresentative rep, Scanner scanner) {
+        System.out.println("\n--- Approve/Reject Application ---");
+
+        // First, display applications for the representative's internships
+        viewApplicationsForMyInternships(rep);
+
+        System.out.print("Enter the student ID of the application to approve/reject: ");
+        String studentID = scanner.nextLine();
+
+        System.out.print("Enter the internship title: ");
+        String internshipTitle = scanner.nextLine();
+
+        Application targetApplication = null;
+        Internship targetInternship = null;
+
+        for (Internship internship : App.getInternships()) {
+            if (internship.getCompanyRepID().equals(rep.getUserID()) && internship.getTitle().equalsIgnoreCase(internshipTitle)) {
+                targetInternship = internship;
+                break;
+            }
+        }
+
+        if (targetInternship != null) {
+            for (Application application : App.getApplications()) {
+                if (application.getStudentID().equals(studentID) && application.getInternshipID().equals(targetInternship.getInternshipID())) {
+                    targetApplication = application;
+                    break;
+                }
+            }
+        } else {
+            System.out.println("Internship not found or does not belong to you.");
+            return;
+        }
+
+        if (targetApplication != null) {
+            System.out.print("Approve or Reject? (A/R): ");
+            String decision = scanner.nextLine();
+            if (decision.equalsIgnoreCase("A")) {
+                targetApplication.setStatus("Successful");
+                System.out.println("Application approved.");
+            } else if (decision.equalsIgnoreCase("R")) {
+                targetApplication.setStatus("Unsuccessful");
+                System.out.println("Application rejected.");
+            } else {
+                System.out.println("Invalid decision. Application status unchanged.");
+            }
+        } else {
+            System.out.println("Application not found for the specified student and internship.");
+        }
+    }
+
+    public static void acceptInternshipPlacement(Student student, Scanner scanner) {
+        System.out.println("\n--- Accept Internship Placement ---");
+
+        // Display successful applications
+        System.out.println("Your successful applications:");
+        List<Application> successfulApplications = new ArrayList<>();
+        for (Application application : App.getApplications()) {
+            if (application.getStudentID().equals(student.getUserID()) && application.getStatus().equals("Successful")) {
+                successfulApplications.add(application);
+                Internship internship = null;
+                for (Internship i : App.getInternships()) {
+                    if (i.getInternshipID().equals(application.getInternshipID())) {
+                        internship = i;
+                        break;
+                    }
+                }
+                if (internship != null) {
+                    System.out.println("- " + internship.getTitle());
+                }
+            }
+        }
+
+        if (successfulApplications.isEmpty()) {
+            System.out.println("You have no successful applications to accept.");
+            return;
+        }
+
+        System.out.print("Enter the title of the internship you want to accept: ");
+        String internshipTitle = scanner.nextLine();
+
+        Application acceptedApplication = null;
+        for (Application application : successfulApplications) {
+            Internship internship = null;
+            for (Internship i : App.getInternships()) {
+                if (i.getInternshipID().equals(application.getInternshipID()) && i.getTitle().equalsIgnoreCase(internshipTitle)) {
+                    internship = i;
+                    break;
+                }
+            }
+            if (internship != null) {
+                acceptedApplication = application;
+                break;
+            }
+        }
+
+        if (acceptedApplication != null) {
+            // Update the status of the accepted application
+            acceptedApplication.setStatus("Accepted");
+
+            // Withdraw all other applications
+            for (Application application : App.getApplications()) {
+                if (application.getStudentID().equals(student.getUserID()) && !application.getApplicationID().equals(acceptedApplication.getApplicationID())) {
+                    application.setStatus("Withdrawn");
+                }
+            }
+
+            // Update the internship status to Filled if all slots are filled
+            Internship acceptedInternship = null;
+            for (Internship i : App.getInternships()) {
+                if (i.getInternshipID().equals(acceptedApplication.getInternshipID())) {
+                    acceptedInternship = i;
+                    break;
+                }
+            }
+            if (acceptedInternship != null) {
+                acceptedInternship.setSlots(acceptedInternship.getSlots() - 1);
+                if (acceptedInternship.getSlots() == 0) {
+                    acceptedInternship.setStatus("Filled");
+                }
+            }
+
+            System.out.println("Internship placement accepted. All other applications have been withdrawn.");
+        } else {
+            System.out.println("Internship not found.");
+        }
+    }
+
+    public static void requestWithdrawal(Student student, Scanner scanner) {
+        System.out.println("\n--- Request Internship Withdrawal ---");
+
+        // Display student's applications
+        viewMyApplications(student);
+
+        System.out.print("Enter the title of the internship you want to withdraw from: ");
+        String internshipTitle = scanner.nextLine();
+
+        Application targetApplication = null;
+        for (Application application : App.getApplications()) {
+            if (application.getStudentID().equals(student.getUserID())) {
+                Internship internship = null;
+                for (Internship i : App.getInternships()) {
+                    if (i.getInternshipID().equals(application.getInternshipID()) && i.getTitle().equalsIgnoreCase(internshipTitle)) {
+                        internship = i;
+                        break;
+                    }
+                }
+                if (internship != null) {
+                    targetApplication = application;
+                    break;
+                }
+            }
+        }
+
+        if (targetApplication != null) {
+            targetApplication.setWithdrawalRequested(true);
+            System.out.println("Withdrawal request submitted. It is pending approval from the Career Center.");
+        } else {
+            System.out.println("Application not found.");
+        }
+    }
+
+    public static void approveRejectWithdrawal(CareerCenterStaff staff, Scanner scanner) {
+        System.out.println("\n--- Approve/Reject Withdrawal Requests ---");
+
+        List<Application> withdrawalRequests = new ArrayList<>();
+        for (Application application : App.getApplications()) {
+            if (application.isWithdrawalRequested()) {
+                withdrawalRequests.add(application);
+            }
+        }
+
+        if (withdrawalRequests.isEmpty()) {
+            System.out.println("There are no pending withdrawal requests.");
+            return;
+        }
+
+        for (int i = 0; i < withdrawalRequests.size(); i++) {
+            Application application = withdrawalRequests.get(i);
+            User student = App.getUsers().get(application.getStudentID());
+            Internship internship = null;
+            for (Internship j : App.getInternships()) {
+                if (j.getInternshipID().equals(application.getInternshipID())) {
+                    internship = j;
+                    break;
+                }
+            }
+            if (student != null && internship != null) {
+                System.out.println((i + 1) + ". " + student.getName() + " - " + internship.getTitle());
+            }
+        }
+
+        System.out.print("Enter the number of the withdrawal request to review: ");
+        int choice = scanner.nextInt();
+        scanner.nextLine(); // Consume newline
+
+        if (choice > 0 && choice <= withdrawalRequests.size()) {
+            Application selectedApplication = withdrawalRequests.get(choice - 1);
+            System.out.print("Approve or Reject? (A/R): ");
+            String decision = scanner.nextLine();
+            if (decision.equalsIgnoreCase("A")) {
+                selectedApplication.setStatus("Withdrawn");
+                selectedApplication.setWithdrawalRequested(false);
+                System.out.println("Withdrawal request approved.");
+            } else if (decision.equalsIgnoreCase("R")) {
+                selectedApplication.setWithdrawalRequested(false);
+                System.out.println("Withdrawal request rejected.");
+            }
+        }
+    }
+}

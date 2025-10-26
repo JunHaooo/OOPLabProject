@@ -1,0 +1,52 @@
+
+import java.util.Scanner;
+
+public class CompanyRepresentativeMenu {
+    public static void displayMenu(CompanyRepresentative rep, Scanner scanner) {
+        System.out.println("\n--- Company Representative Menu ---");
+        System.out.println("1. Create Internship Opportunity");
+        System.out.println("2. View My Internship Opportunities");
+        System.out.println("3. View Applications for My Internships");
+        System.out.println("4. Approve/Reject Applications");
+        System.out.println("5. Toggle Internship Visibility");
+        System.out.println("6. Change Password");
+        System.out.println("7. Logout");
+        System.out.print("Enter your choice: ");
+
+        int choice = scanner.nextInt();
+        scanner.nextLine(); // Consume newline
+
+        switch (choice) {
+            case 1:
+                InternshipManager.createInternship(rep, scanner);
+                break;
+            case 2:
+                InternshipManager.viewMyInternships(rep);
+                break;
+            case 3:
+                ApplicationManager.viewApplicationsForMyInternships(rep);
+                break;
+            case 4:
+                ApplicationManager.approveRejectApplication(rep, scanner);
+                break;
+            case 5:
+                InternshipManager.toggleInternshipVisibility(rep, scanner);
+                break;
+            case 6:
+                System.out.print("Enter your old password: ");
+                String oldPassword = scanner.nextLine();
+                System.out.print("Enter your new password: ");
+                String newPassword = scanner.nextLine();
+                if (rep.changePassword(oldPassword, newPassword)) {
+                    System.out.println("Password changed successfully.");
+                } else {
+                    System.out.println("Incorrect old password.");
+                }
+                break;
+            case 7:
+                return; // Logout
+            default:
+                System.out.println("Invalid choice. Please try again.");
+        }
+    }
+}
