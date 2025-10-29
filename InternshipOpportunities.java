@@ -1,6 +1,5 @@
 
 import java.util.Date;
-import java.util.ArrayList;
 
 public class InternshipOpportunities {
     private String title;
@@ -13,15 +12,33 @@ public class InternshipOpportunities {
     private int slots;
     private boolean visible;
     private CompanyRepresentative repInCharge;
-    private ArrayList<Application> applications;
+    //private ArrayList<Application> applications;
+    //
+    //public boolean isEligible(Student x) {
+    //    return true;
+    //}
+    //
+    //public void addApplication(Application a) {
+    //    return;
+    //}
 
-    public boolean isEligible(Student x) {
-        return true;
+    public InternshipOpportunities(String title, String description, String level, String preferredMajor, Date openDate, Date closeDate, String status, int slots, boolean bool, CompanyRepresentative rep) {
+        this.title = title;
+        this.description = description;
+        this.level = level;
+        this.preferredMajor = preferredMajor;
+        this.openDate = openDate;
+        this.closeDate = closeDate;
+        this.status = status;
+        this.slots = slots;
+        this.visible = bool;
+        this.repInCharge = rep;
     }
 
-    public void addApplication(Application a) {
-        return;
+    public CompanyRepresentative getRepresentative() {
+        return this.repInCharge;
     }
+
 
     public void fillSlot() {
         slots-= 1;

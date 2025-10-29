@@ -10,8 +10,10 @@ public abstract class User {
 
     public String getName() { return this.name; }
     public String getPassword() { return this.password; }
+    public String getUserID() { return this.userID; }
     public void setName(String name) { this.name = name; }
     public void setPassword(String password) { this.password = password; }
+    public void setUserID(String id) { this.userID = id; }
     
     /**
      * Converts user data to CSV format for file storage
