@@ -12,7 +12,8 @@ public class App {
         // Load data or initialize from CSV if data files don't exist
         users = DataManager.loadUsers();
         if (users.isEmpty()) {
-            users = DataManager.initializeUsersFromCSV("sample_student_list.csv", "sample_company_representative_list.csv");
+            users = DataManager.initializeUsersFromCSV("sample_student_list.csv",
+                    "sample_company_representative_list.csv", "sample_staff_list.csv");
             DataManager.saveUsers(users);
         }
         internships = DataManager.loadInternships();
