@@ -28,7 +28,7 @@ public class ApplicationManager {
 
         if (selectedInternship != null) {
             // Check if student is eligible to apply
-            if ((student.getYearOfStudy() <= 2 && selectedInternship.getLevel().equals("Basic")) || student.getYearOfStudy() > 2) {
+            if ((student.getYearOfStudy() <= 2 && selectedInternship.getLevel().equalsIgnoreCase("Basic")) || student.getYearOfStudy() > 2) { //changed checking of level to case insensitive
                 Application newApplication = new Application(student.getUserID(), selectedInternship.getInternshipID());
                 App.getApplications().add(newApplication);
                 selectedInternship.addApplicant(student.getUserID());

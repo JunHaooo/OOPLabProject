@@ -36,35 +36,35 @@ public class Internship implements Serializable {
     // Getters and setters for all fields
 
     public String getInternshipID() {
-        return internshipID;
+        return this.internshipID;
     }
 
     public String getTitle() {
-        return title;
+        return this.title;
     }
 
     public String getDescription() {
-        return description;
+        return this.description;
     }
 
     public String getLevel() {
-        return level;
+        return this.level;
     }
 
     public String getPreferredMajor() {
-        return preferredMajor;
+        return this.preferredMajor;
     }
 
     public Date getOpeningDate() {
-        return openingDate;
+        return this.openingDate;
     }
 
     public Date getClosingDate() {
-        return closingDate;
+        return this.closingDate;
     }
 
     public String getStatus() {
-        return status;
+        return this.status;
     }
 
     public void setStatus(String status) {
@@ -72,15 +72,15 @@ public class Internship implements Serializable {
     }
 
     public String getCompanyName() {
-        return companyName;
+        return this.companyName;
     }
 
     public String getCompanyRepID() {
-        return companyRepID;
+        return this.companyRepID;
     }
 
     public int getSlots() {
-        return slots;
+        return this.slots;
     }
 
     public void setSlots(int slots) {
@@ -88,7 +88,7 @@ public class Internship implements Serializable {
     }
 
     public boolean isVisible() {
-        return visible;
+        return this.visible;
     }
 
     public void setVisible(boolean visible) {
@@ -96,7 +96,7 @@ public class Internship implements Serializable {
     }
 
     public ArrayList<String> getApplicants() {
-        return applicants;
+        return this.applicants;
     }
 
     public void addApplicant(String studentID) {
