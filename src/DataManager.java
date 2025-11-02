@@ -84,7 +84,8 @@ public class DataManager {
         return new ArrayList<>();
     }
 
-    public static Map<String, User> initializeUsersFromCSV(String studentCsvFile, String companyRepCsvFile) {
+    public static Map<String, User> initializeUsersFromCSV(String studentCsvFile, String companyRepCsvFile,
+            String staffCsvFile) {
         Map<String, User> users = new HashMap<>();
         // Read student data
         try (BufferedReader br = new BufferedReader(new FileReader(studentCsvFile))) {
@@ -113,8 +114,20 @@ public class DataManager {
             System.err.println("Error initializing company representative data from CSV: " + e.getMessage());
         }
 
-        // Add a default career center staff
-        users.put("staff", new CareerCenterStaff("staff", "Staff Member", "password", "Career Services"));
+        // Read staff list data
+        try (BufferedReader br = new BufferedReader(new FileReader(staffCsvFile))) {
+            String line;
+            br.readLine(); // Skip header
+            while ((line = br.readLine()) != null) {
+                String[] a = line.split(",");
+                // Assuming CSV format: StaffID,Name,Role,Department,Email
+                CareerCenterStaff staff = new CareerCenterStaff(a[0], a[1], "password", a[4]);
+                users.put(a[0], staff);
+            }
+        } catch (IOException e) {
+            System.err.println("Error initializing career staff data from CSV: " + e.getMessage());
+        }
+
         return users;
     }
 }
