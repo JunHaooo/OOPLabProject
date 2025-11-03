@@ -1,4 +1,6 @@
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -22,11 +24,26 @@ public class InternshipManager {
         int slots = scanner.nextInt();
         scanner.nextLine(); // Consume newline
 
-        // For simplicity, we'll use current date as opening and a fixed future date as closing
-        Date openingDate = new Date();
-        Date closingDate = new Date(System.currentTimeMillis() + 1000L * 60 * 60 * 24 * 30); // 30 days from now
+        SimpleDateFormat formatter = new SimpleDateFormat("dd-mm-yy");
+        System.out.print("Enter start date (dd-mm-yy): ");
+        String startDateStr = scanner.nextLine();
+        System.out.print("Enter end date (dd-mm-yy): ");
+        String endDateStr = scanner.nextLine();
+        Date startDate, endDate;
+        try {
+            startDate = formatter.parse(startDateStr);
+            endDate = formatter.parse(endDateStr);
+        } catch (ParseException e) {
+            System.out.println("Ensure the format is right!");
+            return;
+        }
 
-        Internship newInternship = new Internship(title, description, level, preferredMajor, openingDate, closingDate, rep.getCompanyName(), rep.getUserID(), slots);
+
+        // For simplicity, we'll use current date as opening and a fixed future date as closing
+        //Date openingDate = new Date();
+        //Date closingDate = new Date(System.currentTimeMillis() + 1000L * 60 * 60 * 24 * 30); // 30 days from now
+
+        Internship newInternship = new Internship(title, description, level, preferredMajor, startDate, endDate, rep.getCompanyName(), rep.getUserID(), slots);
         App.getInternships().add(newInternship);
         System.out.println("Internship opportunity created successfully. It is pending approval from the Career Center.");
     }
@@ -116,7 +133,8 @@ public class InternshipManager {
         List<Internship> allInternships = App.getInternships();
         boolean found = false;
         for (Internship internship : allInternships) {
-            if (internship.getStatus().equals("Approved") && internship.isVisible()) {
+            Date today = new Date();
+            if (internship.getStatus().equals("Approved") && internship.isVisible() && today.after(internship.getOpeningDate()) && today.before(internship.getClosingDate())) {
                 // Further filtering based on student's year and major can be added here
                 System.out.println("Title: " + internship.getTitle());
                 System.out.println("Company: " + internship.getCompanyName());
@@ -140,12 +158,14 @@ public class InternshipManager {
             System.out.println("There are no internship opportunities.");
             return;
         }
-
+        Date today = new Date();
         for (Internship internship : allInternships) {
-            System.out.println("Title: " + internship.getTitle());
-            System.out.println("Company: " + internship.getCompanyName());
-            System.out.println("Status: " + internship.getStatus());
-            System.out.println("--------------------------------");
+            if (today.after(internship.getOpeningDate()) && today.before(internship.getClosingDate())) {
+                System.out.println("Title: " + internship.getTitle());
+                System.out.println("Company: " + internship.getCompanyName());
+                System.out.println("Status: " + internship.getStatus());
+                System.out.println("--------------------------------");
+            }
         }
     }
 
@@ -215,6 +235,33 @@ public class InternshipManager {
         if (targetInternship != null) {
             targetInternship.setVisible(!targetInternship.isVisible());
             System.out.println("Internship visibility toggled to: " + (targetInternship.isVisible() ? "On" : "Off"));
+        } else {
+            System.out.println("Internship not found.");
+        }
+    }
+
+    public static void deleteInternship(CompanyRepresentative rep) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("\n--- Toggle Internship Visibility ---");
+
+        // Display the representative's internships
+        viewMyInternships(rep);
+
+        System.out.print("Enter the title of the internship to delete: ");
+        String internshipTitle = scanner.nextLine();
+
+        Internship targetInternship = null;
+        for (Internship internship : App.getInternships()) {
+            if (internship.getCompanyRepID().equals(rep.getUserID()) && internship.getTitle().equalsIgnoreCase(internshipTitle)) {
+                targetInternship = internship;
+                break;
+            }
+        }
+
+        if (targetInternship != null) {
+            rep.getInternship().remove(targetInternship);
+            System.out.println("Internship removed: " + targetInternship.getTitle());
+            App.getInternships().remove(targetInternship);
         } else {
             System.out.println("Internship not found.");
         }

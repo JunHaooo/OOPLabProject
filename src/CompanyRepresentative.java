@@ -21,6 +21,10 @@ public class CompanyRepresentative extends User {
         return companyName;
     }
 
+    public ArrayList<Internship> getInternship() {
+        return this.internships;
+    }
+
     public boolean isApproved() {
         return approved;
     }

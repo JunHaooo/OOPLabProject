@@ -123,8 +123,6 @@ public class DataManager {
                 String[] a = line.split(",");
                 // Assuming CSV format: StaffID,Name,Role,Department,Email
                 CareerCenterStaff staff = new CareerCenterStaff(a[0], a[1], "password", a[4]);
-                System.out.println(a[0]);
-                System.out.println(a[1]);
                 users.put(a[0], staff);
             }
         } catch (IOException e) {
