@@ -26,6 +26,7 @@ public class DataManager {
         File file = new File(USER_DATA_FILE);
         if (file.exists()) {
             try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(file))) {
+                //System.out.println(ois.readObject());
                 return (Map<String, User>) ois.readObject();
             } catch (IOException | ClassNotFoundException e) {
                 System.err.println("Error loading user data: " + e.getMessage());

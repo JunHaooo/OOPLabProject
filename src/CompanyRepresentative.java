@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class CompanyRepresentative extends User {
@@ -5,6 +6,7 @@ public class CompanyRepresentative extends User {
     private String department;
     private String position;
     private boolean approved = false;
+    private ArrayList<Internship> internships;
 
     public CompanyRepresentative(String userID, String name, String password, String companyName, String department, String position) {
         super(userID, name, password);
@@ -12,10 +14,15 @@ public class CompanyRepresentative extends User {
         this.department = department;
         this.position = position;
         this.approved = false;
+        this.internships = new ArrayList<>();
     }
 
     public String getCompanyName() {
         return companyName;
+    }
+
+    public ArrayList<Internship> getInternship() {
+        return this.internships;
     }
 
     public boolean isApproved() {

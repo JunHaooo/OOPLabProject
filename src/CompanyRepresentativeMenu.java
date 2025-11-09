@@ -10,7 +10,8 @@ public class CompanyRepresentativeMenu {
             System.out.println("4. Approve/Reject Applications");
             System.out.println("5. Toggle Internship Visibility");
             System.out.println("6. Change Password");
-            System.out.println("7. Logout");
+            System.out.println("7. Delete An Internship Opportunity");
+            System.out.println("8. Logout");
             System.out.print("Enter your choice: ");
 
             int choice = -1;
@@ -49,6 +50,9 @@ public class CompanyRepresentativeMenu {
                     }
                     break;
                 case 7:
+                    InternshipManager.deleteInternship(rep);
+                    break;
+                case 8:
                     return; // Logout
                 default:
                     System.out.println("Invalid choice. Please try again.");
