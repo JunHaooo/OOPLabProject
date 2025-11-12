@@ -3,7 +3,22 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
+/**
+ * Manages all operations related to internship applications.
+ * <p>
+ * This class provides functionality for students to apply for internships,
+ * view their application statuses, and manage their placements. It also allows
+ * company representatives to view and process applications for their internships,
+ * and for career center staff to handle withdrawal requests.
+ * </p>
+ */
 public class ApplicationManager {
+    /**
+     * Guides a student through the process of applying for an internship.
+     * Displays available internships and validates student eligibility before submission.
+     * @param student The student who is applying.
+     * @param scanner The scanner to read user input.
+     */
     public static void applyForInternship(Student student, Scanner scanner) {
         System.out.println("\n--- Apply for Internship ---");
 
@@ -47,6 +62,10 @@ public class ApplicationManager {
         }
     }
 
+    /**
+     * Displays all applications submitted by the current student, along with their status.
+     * @param student The student whose applications are to be viewed.
+     */
     public static void viewMyApplications(Student student) {
         System.out.println("\n--- My Applications ---");
         List<Application> allApplications = App.getApplications();
@@ -74,6 +93,11 @@ public class ApplicationManager {
         }
     }
 
+    /**
+     * Displays all applications submitted for the internships created by a company representative.
+     * It lists applicants for each internship posting.
+     * @param rep The company representative whose internship applications are to be viewed.
+     */
     public static void viewApplicationsForMyInternships(CompanyRepresentative rep) {
         System.out.println("\n--- Applications for My Internships ---");
         List<Internship> myInternships = new ArrayList<>();
@@ -105,6 +129,12 @@ public class ApplicationManager {
         }
     }
 
+    /**
+     * Allows a company representative to approve or reject an application for one of their internships.
+     * Approval is contingent on the number of available slots.
+     * @param rep The company representative managing the application.
+     * @param scanner The scanner to read user input.
+     */
     public static void approveRejectApplication(CompanyRepresentative rep, Scanner scanner) {
         System.out.println("\n--- Approve/Reject Application ---");
 
@@ -168,6 +198,13 @@ public class ApplicationManager {
         }
     }
 
+    /**
+     * Allows a student to accept a successful internship placement.
+     * Upon acceptance, all other applications from the student are automatically withdrawn.
+     * If the accepted internship becomes full, its status is updated to "Filled".
+     * @param student The student accepting the placement.
+     * @param scanner The scanner to read user input.
+     */
     public static void acceptInternshipPlacement(Student student, Scanner scanner) {
         System.out.println("\n--- Accept Internship Placement ---");
 
@@ -246,6 +283,12 @@ public class ApplicationManager {
         }
     }
 
+    /**
+     * Allows a student to submit a request to withdraw from an internship application.
+     * The request must be approved by the Career Center.
+     * @param student The student requesting the withdrawal.
+     * @param scanner The scanner to read user input.
+     */
     public static void requestWithdrawal(Student student, Scanner scanner) {
         System.out.println("\n--- Request Internship Withdrawal ---");
 
@@ -280,6 +323,13 @@ public class ApplicationManager {
         }
     }
 
+    /**
+     * Allows Career Center Staff to approve or reject a student's withdrawal request.
+     * If a withdrawal from an "Accepted" application is approved, the slot in the
+     * internship is freed up.
+     * @param staff The staff member processing the request.
+     * @param scanner The scanner to read user input.
+     */
     public static void approveRejectWithdrawal(CareerCenterStaff staff, Scanner scanner) {
         System.out.println("\n--- Approve/Reject Withdrawal Requests ---");
 

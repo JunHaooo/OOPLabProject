@@ -6,7 +6,21 @@ import java.util.Date;
 import java.util.List;
 import java.util.Scanner;
 
+/**
+ * Manages all operations related to internships.
+ * <p>
+ * This class provides functionality for company representatives to create,
+ * manage, and delete internship opportunities. It also allows career center
+ * staff to approve, reject, and view all internships, and for students to
+ * view available internships based on specific eligibility rules.
+ * </p>
+ */
 public class InternshipManager {
+    /**
+     * Guides a company representative through creating a new internship opportunity.
+     * @param rep The company representative creating the internship.
+     * @param scanner The scanner to read user input.
+     */
     public static void createInternship(CompanyRepresentative rep, Scanner scanner) {
         // Edge Case: Check if the representative has already created 5 internships.
         long internshipCount = App.getInternships().stream()
@@ -66,6 +80,11 @@ public class InternshipManager {
         System.out.println("Internship opportunity created successfully. It is pending approval from the Career Center.");
     }
 
+    /**
+     * Toggles the visibility of an internship created by a company representative.
+     * @param rep The company representative who owns the internship.
+     * @param scanner The scanner to read user input.
+     */
     public static void toggleInternshipVisibility(CompanyRepresentative rep, Scanner scanner) {
         System.out.println("\n--- Toggle Internship Visibility ---");
 
@@ -91,6 +110,10 @@ public class InternshipManager {
         }
     }
 
+    /**
+     * Displays all internships created by the current company representative.
+     * @param rep The company representative whose internships are to be viewed.
+     */
     public static void viewMyInternships(CompanyRepresentative rep) {
         System.out.println("\n--- My Internship Opportunities ---");
         List<Internship> allInternships = App.getInternships();
@@ -108,6 +131,11 @@ public class InternshipManager {
         }
     }
 
+    /**
+     * Allows Career Center Staff to approve or reject pending internship opportunities.
+     * @param staff The staff member performing the approval/rejection.
+     * @param scanner The scanner to read user input.
+     */
     public static void approveRejectInternships(CareerCenterStaff staff, Scanner scanner) {
         System.out.println("\n--- Approve/Reject Internship Opportunities ---");
         List<Internship> allInternships = App.getInternships();
@@ -148,6 +176,12 @@ public class InternshipManager {
         }
     }
 
+    /**
+     * Displays available internships to a student based on their major and year of study.
+     * Implements business rules such as major matching and level restrictions for junior students.
+     * @param student The student viewing the internships.
+     * @return {@code true} if there are available internships to show, {@code false} otherwise.
+     */
     public static boolean viewAvailableInternships(Student student) {
         System.out.println("\n--- Available Internship Opportunities ---");
         List<Internship> allInternships = App.getInternships();
@@ -188,6 +222,10 @@ public class InternshipManager {
         return found;
     }
 
+    /**
+     * Displays a list of all internships in the system for Career Center Staff.
+     * @param staff The staff member viewing the internships.
+     */
     public static void viewAllInternships(CareerCenterStaff staff) {
         System.out.println("\n--- All Internship Opportunities ---");
         List<Internship> allInternships = App.getInternships();
@@ -205,6 +243,11 @@ public class InternshipManager {
         }
     }
 
+    /**
+     * Generates and displays reports of internships filtered by status, major, or level.
+     * @param staff The staff member generating the report.
+     * @param scanner The scanner to read user input for filter criteria.
+     */
     public static void generateReports(CareerCenterStaff staff, Scanner scanner) {
         System.out.println("\n--- Generate Reports ---");
         System.out.println("1. Filter by Status");
@@ -251,6 +294,12 @@ public class InternshipManager {
         }
     }
 
+    /**
+     * Allows a company representative to delete one of their internship postings.
+     * This action also removes all associated applications from the system.
+     * @param rep The company representative deleting the internship.
+     * @param scanner The scanner to read user input.
+     */
     public static void deleteInternship(CompanyRepresentative rep, Scanner scanner) {
         System.out.println("\n--- Delete Internship Opportunity ---");
 

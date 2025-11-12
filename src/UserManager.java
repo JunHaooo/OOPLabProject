@@ -4,7 +4,20 @@ import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 
+/**
+ * Manages user-related administrative tasks.
+ * <p>
+ * This class provides functionality for career center staff to manage user accounts,
+ * such as approving or rejecting pending company representative sign-ups.
+ * </p>
+ */
 public class UserManager {
+    /**
+     * Allows a {@link CareerCenterStaff} member to approve or reject pending
+     * {@link CompanyRepresentative} accounts.
+     * @param staff The staff member performing the action.
+     * @param scanner The scanner to read user input.
+     */
     public static void approveRejectReps(CareerCenterStaff staff, Scanner scanner) {
         System.out.println("\n--- Approve/Reject Company Representative Accounts ---");
 

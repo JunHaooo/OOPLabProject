@@ -1,6 +1,44 @@
 import java.util.Scanner;
 
+/**
+ * Provides the menu interface and functionality for {@link CompanyRepresentative} users.
+ * <p>
+ * This class defines the interactive console-based menu that allows company
+ * representatives to manage internship postings, review student applications,
+ * adjust internship visibility, and maintain their account details.
+ * </p>
+ *
+ * <p>Available menu options include:</p>
+ * <ul>
+ *   <li>Create new internship opportunities</li>
+ *   <li>View and manage existing internships</li>
+ *   <li>View and process student applications</li>
+ *   <li>Approve or reject internship applications</li>
+ *   <li>Toggle visibility of internship postings</li>
+ *   <li>Change account password</li>
+ *   <li>Delete an internship opportunity</li>
+ *   <li>Logout</li>
+ * </ul>
+ *
+ * @author Your Name
+ * @version 1.0
+ * @see CompanyRepresentative
+ * @see InternshipManager
+ * @see ApplicationManager
+ */
 public class CompanyRepresentativeMenu {
+
+    /**
+     * Displays the company representative menu and handles user interaction.
+     * <p>
+     * This method continuously presents a set of actions for the company representative
+     * until they choose to log out. It delegates specific operations to manager
+     * classes such as {@link InternshipManager} and {@link ApplicationManager}.
+     * </p>
+     *
+     * @param rep     The {@link CompanyRepresentative} currently logged in.
+     * @param scanner The {@link Scanner} used for capturing user input.
+     */
     public static void displayMenu(CompanyRepresentative rep, Scanner scanner) {
         while (true) { // Loop until user logs out
             System.out.println("\n--- Company Representative Menu ---");
