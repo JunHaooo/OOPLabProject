@@ -27,14 +27,20 @@ public class ApplicationManager {
         }
 
         if (selectedInternship != null) {
-            // Check if student is eligible to apply
-            if ((student.getYearOfStudy() <= 2 && selectedInternship.getLevel().equalsIgnoreCase("Basic")) || student.getYearOfStudy() > 2) { //changed checking of level to case insensitive
+            // Re-check eligibility for applying
+            boolean majorMatch = selectedInternship.getPreferredMajor().equalsIgnoreCase(student.getMajor());
+            boolean isJunior = student.getYearOfStudy() <= 2;
+            boolean isBasicLevel = selectedInternship.getLevel().equalsIgnoreCase("Basic");
+
+            boolean isEligible = majorMatch && (!isJunior || isBasicLevel);
+
+            if (isEligible) {
                 Application newApplication = new Application(student.getUserID(), selectedInternship.getInternshipID());
                 App.getApplications().add(newApplication);
                 selectedInternship.addApplicant(student.getUserID());
                 System.out.println("Application submitted successfully.");
             } else {
-                System.out.println("You are not eligible to apply for this internship based on your year of study.");
+                System.out.println("You are not eligible to apply for this internship based on your year of study or major.");
             }
         } else {
             System.out.println("Internship not found or not available.");
@@ -137,8 +143,20 @@ public class ApplicationManager {
             System.out.print("Approve or Reject? (A/R): ");
             String decision = scanner.nextLine();
             if (decision.equalsIgnoreCase("A")) {
-                targetApplication.setStatus("Successful");
-                System.out.println("Application approved.");
+                // Check if there are available slots before approving
+                long acceptedCount = 0;
+                for (Application a : App.getApplications()) {
+                    if (a.getInternshipID().equals(targetInternship.getInternshipID()) && (a.getStatus().equals("Successful") || a.getStatus().equals("Accepted"))) {
+                        acceptedCount++;
+                    }
+                }
+                
+                if (acceptedCount < targetInternship.getSlots()) {
+                    targetApplication.setStatus("Successful");
+                    System.out.println("Application approved.");
+                } else {
+                    System.out.println("Cannot approve application. All slots for this internship are already filled.");
+                }
             } else if (decision.equalsIgnoreCase("R")) {
                 targetApplication.setStatus("Unsuccessful");
                 System.out.println("Application rejected.");
@@ -218,6 +236,7 @@ public class ApplicationManager {
                 acceptedInternship.setSlots(acceptedInternship.getSlots() - 1);
                 if (acceptedInternship.getSlots() == 0) {
                     acceptedInternship.setStatus("Filled");
+                    acceptedInternship.setVisible(false); // Automatically hide when filled
                 }
             }
 
@@ -300,13 +319,36 @@ public class ApplicationManager {
             System.out.print("Approve or Reject? (A/R): ");
             String decision = scanner.nextLine();
             if (decision.equalsIgnoreCase("A")) {
+                String originalStatus = selectedApplication.getStatus();
                 selectedApplication.setStatus("Withdrawn");
-                selectedApplication.setWithdrawalRequested(false);
-                System.out.println("Withdrawal request approved.");
+                selectedApplication.setWithdrawalRequested(false); // Reset the request flag
+
+                // Find the corresponding internship to potentially update its slots
+                Internship internshipToUpdate = null;
+                for (Internship i : App.getInternships()) {
+                    if (i.getInternshipID().equals(selectedApplication.getInternshipID())) {
+                        internshipToUpdate = i;
+                        break;
+                    }
+                }
+
+                // If the student had accepted the placement, the slot should be freed up
+                if (internshipToUpdate != null && originalStatus.equals("Accepted")) {
+                    internshipToUpdate.setSlots(internshipToUpdate.getSlots() + 1);
+                    if (internshipToUpdate.getStatus().equals("Filled")) {
+                        internshipToUpdate.setStatus("Approved");
+                        internshipToUpdate.setVisible(true); // Make it visible again
+                    }
+                }
+                System.out.println("Withdrawal approved.");
             } else if (decision.equalsIgnoreCase("R")) {
-                selectedApplication.setWithdrawalRequested(false);
-                System.out.println("Withdrawal request rejected.");
+                selectedApplication.setWithdrawalRequested(false); // Reset the request flag
+                System.out.println("Withdrawal rejected.");
+            } else {
+                System.out.println("Invalid decision. No action taken.");
             }
+        } else {
+            System.out.println("Invalid choice.");
         }
     }
 }

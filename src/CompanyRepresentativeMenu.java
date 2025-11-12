@@ -50,7 +50,7 @@ public class CompanyRepresentativeMenu {
                     }
                     break;
                 case 7:
-                    InternshipManager.deleteInternship(rep);
+                    InternshipManager.deleteInternship(rep, scanner);
                     break;
                 case 8:
                     return; // Logout
