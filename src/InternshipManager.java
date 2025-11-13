@@ -37,8 +37,13 @@ public class InternshipManager {
         System.out.print("Enter Internship Description: ");
         String description = scanner.nextLine();
 
-        System.out.print("Enter Internship Level (Basic, Intermediate, Advanced): ");
-        String level = scanner.nextLine();
+        String level;
+        while (true) {
+            System.out.print("Enter Internship Level (Basic, Intermediate, Advanced): ");
+            level = scanner.nextLine();
+            if (level.equalsIgnoreCase("basic") | level.equalsIgnoreCase("intermediate") | level.equalsIgnoreCase("advanced"))
+            break;
+        }
 
         System.out.print("Enter Preferred Major: ");
         String preferredMajor = scanner.nextLine();
