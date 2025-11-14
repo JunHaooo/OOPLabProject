@@ -68,6 +68,10 @@ public class InternshipManager {
         String closingDateStr = scanner.nextLine();
         Date openingDate, closingDate;
         try {
+            // Be more forgiving with date format by allowing '/' as a separator
+            openingDateStr = openingDateStr.replace('/', '-');
+            closingDateStr = closingDateStr.replace('/', '-');
+
             openingDate = formatter.parse(openingDateStr);
             closingDate = formatter.parse(closingDateStr);
         } catch (ParseException e) {
@@ -192,12 +196,21 @@ public class InternshipManager {
         System.out.println("\n--- Available Internship Opportunities ---");
         List<Internship> allInternships = App.getInternships();
         boolean found = false;
-        Date today = new Date();
+        Date today;
+        try {
+            // Get today's date and strip the time component for accurate date-only comparison
+            SimpleDateFormat sdf = new SimpleDateFormat("dd-MM-yyyy");
+            today = sdf.parse(sdf.format(new Date()));
+        } catch (ParseException e) {
+            // This should not happen, but as a fallback, use the date with time
+            today = new Date();
+        }
+
         for (Internship internship : allInternships) {
             // Base conditions for an internship to be visible
             boolean isAvailable = internship.getStatus().equals("Approved") && 
                                   internship.isVisible() && 
-                                  !today.before(internship.getOpeningDate()) && 
+                                  (today.equals(internship.getOpeningDate()) || today.after(internship.getOpeningDate())) && 
                                   !today.after(internship.getClosingDate());
 
             if (isAvailable) {
@@ -205,12 +218,17 @@ public class InternshipManager {
                 boolean majorMatch = internship.getPreferredMajor().equalsIgnoreCase(student.getMajor());
                 if (!majorMatch) continue; // Skip if major doesn't match
 
-                // Rule: Year 1 & 2 can only see 'Basic' level internships
-                boolean isJunior = student.getYearOfStudy() <= 2;
+                // Eligibility Rules based on Year of Study
+                int yearOfStudy = student.getYearOfStudy();
                 boolean isBasicLevel = internship.getLevel().equalsIgnoreCase("Basic");
+                boolean isEligible;
 
-                if (isJunior && !isBasicLevel) {
-                    continue; // Skip if junior student and internship is not basic
+                // Year 3 and above can see any level.
+                // Year 1 & 2 can only see Basic level.
+                isEligible = (yearOfStudy >= 3) || (yearOfStudy <= 2 && isBasicLevel);
+
+                if (!isEligible) {
+                    continue;
                 }
 
                 System.out.println("Title: " + internship.getTitle());
