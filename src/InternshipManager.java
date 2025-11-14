@@ -127,6 +127,7 @@ public class InternshipManager {
             if (internship.getCompanyRepID().equals(rep.getUserID())) {
                 System.out.println("Title: " + internship.getTitle());
                 System.out.println("Status: " + internship.getStatus());
+                System.out.println("Visibility: " + (internship.isVisible() ? "On" : "Off"));
                 System.out.println("--------------------------------");
                 found = true;
             }
