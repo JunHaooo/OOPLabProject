@@ -22,6 +22,14 @@ public class ApplicationManager {
     public static void applyForInternship(Student student, Scanner scanner) {
         System.out.println("\n--- Apply for Internship ---");
 
+        // First, show the student which internships are available to them.
+        boolean hasAvailableInternships = InternshipManager.viewAvailableInternships(student);
+
+        // If no internships are available, there's nothing to apply for.
+        if (!hasAvailableInternships) {
+            return;
+        }
+
         System.out.print("Enter the title of the internship you want to apply for: ");
         String internshipTitle = scanner.nextLine();
 
@@ -35,6 +43,15 @@ public class ApplicationManager {
         }
 
         if (selectedInternship != null) {
+            // Check if the student has already applied for this internship
+            for (Application existingApp : App.getApplications()) {
+                if (existingApp.getStudentID().equals(student.getUserID()) &&
+                    existingApp.getInternshipID().equals(selectedInternship.getInternshipID())) {
+                    System.out.println("You have already applied for this internship.");
+                    return;
+                }
+            }
+
             // Re-check eligibility for applying
             boolean majorMatch = selectedInternship.getPreferredMajor().equalsIgnoreCase(student.getMajor());
             boolean isBasicLevel = selectedInternship.getLevel().equalsIgnoreCase("Basic");
