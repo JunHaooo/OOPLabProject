@@ -22,6 +22,15 @@ public class ApplicationManager {
     public static void applyForInternship(Student student, Scanner scanner) {
         System.out.println("\n--- Apply for Internship ---");
 
+        // Check if the student has already reached the application limit
+        long applicationCount = App.getApplications().stream()
+                                     .filter(app -> app.getStudentID().equals(student.getUserID()))
+                                     .count();
+        if (applicationCount >= 3) {
+            System.out.println("You have already applied for 3 internships, which is the maximum allowed.");
+            return;
+        }
+
         // First, show the student which internships are available to them.
         boolean hasAvailableInternships = InternshipManager.viewAvailableInternships(student);
 
