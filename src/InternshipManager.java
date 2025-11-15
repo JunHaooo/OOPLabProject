@@ -48,17 +48,19 @@ public class InternshipManager {
         System.out.print("Enter Preferred Major: ");
         String preferredMajor = scanner.nextLine();
 
-        System.out.print("Enter Number of Slots: ");
-        int slots = -1;
-        try {
-            slots = Integer.parseInt(scanner.nextLine());
-            if (slots > 10) {
-                System.out.println("The number of slots cannot exceed 10.");
-                return;
+        int slots;
+        while (true) {
+            System.out.print("Enter Number of Slots (1-10): ");
+            try {
+                slots = Integer.parseInt(scanner.nextLine());
+                if (slots >= 1 && slots <= 10) {
+                    break; // Exit loop if input is valid
+                } else {
+                    System.out.println("Invalid range. Please enter a number between 1 and 10.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter a whole number.");
             }
-        } catch (NumberFormatException e) {
-            System.out.println("Invalid number for slots.");
-            return;
         }
 
         SimpleDateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
@@ -131,6 +133,7 @@ public class InternshipManager {
             if (internship.getCompanyRepID().equals(rep.getUserID())) {
                 System.out.println("Title: " + internship.getTitle());
                 System.out.println("Status: " + internship.getStatus());
+                System.out.println("Slots: " + internship.getSlots());
                 System.out.println("Visibility: " + (internship.isVisible() ? "On" : "Off"));
                 System.out.println("--------------------------------");
                 found = true;

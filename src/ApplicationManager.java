@@ -349,8 +349,12 @@ public class ApplicationManager {
         }
 
         if (targetApplication != null) {
-            targetApplication.setWithdrawalRequested(true);
-            System.out.println("Withdrawal request submitted. It is pending approval from the Career Center.");
+            if (targetApplication.getStatus().equalsIgnoreCase("Accepted")) {
+                targetApplication.setWithdrawalRequested(true);
+                System.out.println("Withdrawal request submitted. It is pending approval from the Career Center.");
+            } else {
+                System.out.println("You can only request to withdraw from an 'Accepted' internship placement.");
+            }
         } else {
             System.out.println("Application not found.");
         }
