@@ -287,10 +287,19 @@ public class ApplicationManager {
 
             // Update the internship status to Filled if all slots are filled
             Internship acceptedInternship = null;
-            for (Internship i : App.getInternships()) {
-                if (i.getInternshipID().equals(acceptedApplication.getInternshipID())) {
-                    acceptedInternship = i;
-                    break;
+            for (Internship internship : App.getInternships()) {
+                if (internship.getInternshipID().equals(acceptedApplication.getInternshipID())) {
+                    acceptedInternship = internship;
+                }
+
+                // Remove the applicants from the internship
+                ArrayList<String> applicants = internship.getApplicants();
+                for (int i=0; i<applicants.size(); i++) {
+                    String applicant = applicants.get(i);
+
+                    if (applicant.equalsIgnoreCase(student.getUserID())) {
+                        applicants.remove(i);
+                    }
                 }
             }
             if (acceptedInternship != null) {
